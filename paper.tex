@@ -1,0 +1,318 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm}
+\usepackage[a4paper,top=25mm,bottom=25mm,left=27mm,right=27mm]{geometry}
+\usepackage{microtype}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newcommand{\R}{\mathbb R}
+\newcommand{\N}{\mathbb N}
+\newcommand{\C}{\mathbb C}
+\newcommand{\cS}{\mathcal S}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\p}{\mathbb P}
+\newcommand{\E}{\mathbb E}
+\setlength{\parskip}{2.5pt}
+\setlength{\parindent}{1.3em}
+\raggedbottom
+\pagestyle{empty}
+\newcommand{\D}{\mathbb D}
+\newcommand{\T}{\mathbb T}
+\newcommand{\Hil}{\mathcal H}
+\newcommand{\av}{\mathop{\rm avg}}
+\DeclareMathOperator{\Rea}{Re}
+\DeclareMathOperator{\Ima}{Im}
+\begin{document}
+\begin{center}
+{\LARGE Sharp growth and failure of integral comparison\\[3pt]
+for areally mean univalent functions}\\[9pt]
+{\small Research note \quad $\cdot$ \quad 17 December 2026}
+\end{center}
+
+\begin{abstract}
+We prove the Koebe upper growth bound for normalized areally mean
+univalent functions, as asked in Hayman--Lingham Problem 6.24.
+The proof uses only a logarithmic mean condition and reduces the
+estimate to positivity of a weighted Fourier form on odd functions.
+In contrast, the convex integral comparison asked about by Baernstein
+fails already for mean valence one. We construct a counterexample
+by varying the argument on two short boundary arcs and their reflections.
+\end{abstract}
+
+\section*{1. Statements}
+Let $f(z)=z+O(z^2)$ be analytic in $\D$ and let $n_f(w)$ count preimages
+in $\D$ with multiplicities. Write
+\[
+ m_f(c)=\frac1{2\pi}\int_{-\pi}^{\pi}n_f(e^{c+it})\,dt,
+ \qquad K(z)=\frac{z}{(1-z)^2}.
+\]
+The areal mean univalence condition of Spencer \cite{Sp} is
+$\int_{|w|<R}n_f(w)\,dA(w)\le\pi R^2$ for every $R>0$. Equivalently,
+\begin{equation}\tag{A}\label{area}
+ \int_{-\infty}^b e^{2c}(m_f(c)-1)\,dc\le0
+ \qquad (b\in\R).
+\end{equation}
+Near zero the local inverse gives one sheet. By \eqref{area} there can
+be no further sheet over zero, and $m_f(c)=1$ almost everywhere for
+sufficiently negative $c$. Multiplication by the decreasing weight
+$e^{-2c}$ and integration by parts give the weaker condition
+\begin{equation}\tag{L}\label{log}
+ \int_{-\infty}^b(m_f(c)-1)\,dc\le0\qquad (b\in\R).
+\end{equation}
+For background on this distinction see Garabedian--Royden \cite{GR}
+and Jenkins--Oikawa \cite{JO}.
+
+\begin{theorem}\label{growth}
+Under \eqref{log}, assuming $m_f=1$ a.e. near $-\infty$, one has $|f(z)|\le |z|/(1-|z|)^2$ throughout $\D$.
+\end{theorem}
+This answers the upper growth question in \cite[Problem 6.24]{HL}.
+Sharpness follows from $K$. The additional derivative questions in
+that entry are outside the scope of the theorem.
+
+\begin{theorem}\label{bad}
+There exist an $f$ satisfying \eqref{area}, a real $a$ and $0<r<1$ such that
+\[
+ \int_{-\pi}^{\pi}(\log |f(re^{it})|-a)_+\,dt
+ >
+ \int_{-\pi}^{\pi}(\log |K(re^{it})|-a)_+\,dt .
+\]
+\end{theorem}
+This gives a negative answer to the question just before Theorem 4
+in \cite[p.~162]{B} concerning the extension to areally mean valence.
+
+\newpage
+\section*{2. Rearranging the flux}
+It suffices in Theorem~\ref{growth} to work with $F(z)=f(sz)/s$,
+$0<s<1$, and then let $s\uparrow1$. Indeed,
+$m_F(c)\le m_f(c+\log s)$, and $F$ has no zero on
+$\overline{\D}$ apart from its simple zero at $0$. Thus $F$ satisfies
+\eqref{log}. Put $u(t)=\log|F(e^{it})|$. This is real analytic with
+mean zero, since $\log|F(z)/z|$ is its harmonic extension and vanishes at zero. If $u$ is constant the bound is immediate.
+
+Write $\Hil$ for the circular Hilbert transform, with
+$\Hil\cos nt=\sin nt$, $\Hil\sin nt=-\cos nt$ for $n>0$ and
+$\Hil 1=0$. Set $\Lambda=\partial_t\Hil$, the Fourier multiplier $|n|$.
+On the boundary the outward normal derivative of $\log|F|$ is
+$1+\Lambda u$. For almost every $c$,
+\begin{equation}\label{flux}
+ 2\pi m_F(c)=\int_{\{u>c\}}(1+\Lambda u)\,dt .
+\end{equation}
+In fact, apply the divergence theorem to $\log |F|$ on
+$\{|F|>e^c\}$ inside the disk at a regular level transverse to the
+boundary. On the interior level curves the flux is minus the integral
+of $|F'/F|$ against arc length. This counts the total angular length
+on the target circle with multiplicity, giving \eqref{flux}.
+
+Let $g$ be the even decreasing rearrangement of $u$ on $\T$,
+decreasing on $[0,\pi]$. We need
+\begin{equation}\label{riesz}
+ \int_{\{u>c\}}\Lambda u\,dt\ \ge\
+ \int_{\{g>c\}}\Lambda g\,dt .
+\end{equation}
+Here are details of the circle rearrangement argument. Use the Poisson
+kernel $P_r(t)=(1-r^2)/(1-2r\cos t+r^2)$, with convolution normalized
+by $2\pi$. The integral $\int_{\{u>c\}} P_r*u$ can only increase if we
+reflect in a diameter, placing the larger value of each reflected pair
+in the semicircle containing angle zero. Indeed, the indicator of the
+superlevel set is sorted in the same direction. Pairing both variables,
+the kernel between two points in that semicircle is at least the kernel
+between one point and the reflection of the other. The assertion then
+follows by the two-term rearrangement inequality.
+
+All such operations preserve the distribution and the Lipschitz bound
+of $u$ (on each side use the maximum or minimum, then join at the
+endpoints). In the compact uniform closure of the resulting functions
+choose a maximizer of $\int u(t)\cos t\,dt$, with $u$ here replaced by
+the varying function. The closure is stable under each such operation by continuity in the uniform norm.
+A further reflection improves this integral
+strictly if two values are in reverse order of their cosines, by using
+the reflection exchanging the two points and continuity. Thus the
+maximizer is $g$, with evenness following by continuity. There is no
+mass on any level, so the convolution inequality passes to the limit.
+Subtract it from the equimeasurable integrals of the function over its
+superlevel set and divide by $1-r$. Since
+$(v-P_r*v)/(1-r)\to\Lambda v$ in $L^2$ for Lipschitz $v$, this proves
+\eqref{riesz}.
+
+\newpage
+\section*{3. The comparison on the circle}
+For $0<t<\pi$ set
+\[
+ k(t)=-2\log(2\sin(t/2)),\qquad v=g-k,\qquad q=\Hil v .
+\]
+We use the even extension of $k$. Its mean is zero,
+$k'=-\cot(t/2)$, and $\Hil k=\pi-t$ on $(0,\pi)$, by the Fourier
+series $k=2\sum_{n\ge1}\cos(nt)/n$. The rearrangement $g$ is strictly
+decreasing since $u$ has no level of positive measure. At $c=g(t)$,
+equations \eqref{flux} and \eqref{riesz} imply
+\[
+ 2\pi m_F(c)\ \ge\ 2t+2\Hil g(t)=2\pi+2q(t)
+\]
+for almost every level $c$ between the extreme values. Here $\Hil g$
+has an absolutely continuous representative with derivative $\Lambda g$
+and vanishes at $0$ by oddness. Below $g(\pi)$, $m_F=1$ by \eqref{flux}.
+Changing variables in \eqref{log} therefore gives
+\begin{equation}\label{constraint}
+ \int_a^\pi q(t)(-g'(t))\,dt\le0\qquad(0\le a\le\pi).
+\end{equation}
+In detail, use the inequality at level $c$ in the integral up to
+$g(a)$ in \eqref{log}, then substitute $c=g(t)$. A null set of
+exceptional levels has preimage of zero $|g'|\,dt$ measure by the
+one-dimensional change of variables formula.
+
+For $0<r<1$ put
+\[
+ Q_r(t)=\frac{2r\sin t}{1-2r\cos t+r^2},\qquad
+ W_r(t)=Q_r(t)\tan(t/2)=1-\frac{1-r}{1+r}P_r(t).
+\]
+As $W_r$ is nonnegative and increasing on $[0,\pi]$, integrating
+\eqref{constraint} against $dW_r$ and using $-g'=\cot(t/2)-v'$ gives
+\begin{equation}\label{target}
+ \int_0^\pi Q_r q\,dt\ \le\ \int_0^\pi W_r q v'\,dt .
+\end{equation}
+
+\begin{lemma}\label{form}
+For every smooth real odd $b$ one has
+$\int_0^\pi W_r b\Lambda b\,dt\ge0$.
+\end{lemma}
+\begin{proof}
+In the sine basis with squared norms $\pi/2$, the symmetrized form,
+after division by $\pi/2$, has matrix
+\[
+ A_{mn}=\frac{m+n}{2}\left[\delta_{mn}
+ -\frac{1-r}{1+r}\big(r^{|m-n|}-r^{m+n}\big)\right]\qquad(m,n\ge1).
+\]
+Its off-diagonal entries are negative and the sum of row $m$ is
+$mr^m/2$. Indeed, on the full integer line
+$\sum_{n\in\mathbb Z}(m+n)r^{|m-n|}=2m(1+r)/(1-r)$.
+Removing $n\le0$ and subtracting the reflected sum removes
+$mr^m+2m\sum_{n\ge1}r^{m+n}$.
+Every finite principal truncation thus has nonnegative row sums,
+so positivity follows from $2xy\le x^2+y^2$. Pass from sine
+polynomials to smooth functions by Fourier convergence.
+\end{proof}
+
+\newpage
+\noindent\textbf{Completion of Theorem~\ref{growth}.}
+The jump of $q$ at zero requires a limit in Lemma~\ref{form}.
+Take $v_s=P_s*v$ and $q_s=P_s*q$ for $0<s<1$. Then
+$v_s'=-\Lambda q_s$, so $\int_0^\pi W_r q_s v_s'\,dt\le0$.
+The $q_s$ are uniformly bounded since $\Hil g$ is continuous and
+$\Hil k$ is bounded. Also $|(P_s*g)'|\le\|g'\|_\infty$, while
+\[
+ |(P_s*k)'(t)|=\frac{2s\sin t}{1-2s\cos t+s^2}
+ \le\cot(t/2)\qquad(0<t<\pi).
+\]
+Since $W_r(t)=O_r(t^2)$ at zero, dominated convergence applies.
+The right side of \eqref{target} is therefore nonpositive.
+
+The zero mean of $v$ and the sine series of $Q_r$ give
+$\int_0^\pi P_r v\,dt=\int_0^\pi Q_r q\,dt$. Ordinary rearrangement
+against the decreasing Poisson kernel now yields
+\[
+ \log|F(re^{i\phi})/r|=(P_r*u)(\phi)
+ \le (P_r*g)(0)\le(P_r*k)(0)=-2\log(1-r).
+\]
+Letting the original dilation tend to one proves the theorem. \hfill$\square$
+
+\section*{4. A perturbation of the boundary argument}
+To prove Theorem~\ref{bad} fix $T=\pi/2$ and define on $(0,\pi)$
+\[
+ A(t)=e^{2k(t)}\cot(t/2),\qquad
+ L(t)=\log\frac{\sin((t+T)/2)}{|\sin((t-T)/2)|}.
+\]
+Let $\delta=10^{-3}$ and choose nonnegative smooth unit-integral
+bumps $\eta_1,\eta_2$ supported within $\delta$ of $T,2\pi/3$,
+respectively. For instance translate and normalize
+$\exp(-1/(1-(t/\delta)^2))$ on $|t|<\delta$, extended by zero.
+Put $b=\eta_1-5\eta_2$. We have
+\begin{equation}\label{two}
+ \sup_{\mathrm{supp}\,\eta_1} A<0.265,\qquad
+ \inf_{\mathrm{supp}\,\eta_2} A>0.061,\qquad
+ \int_0^\pi L b\,dt>0.
+\end{equation}
+Indeed $A=\cos(t/2)/(16\sin^5(t/2))$. On the first support
+$\cos(t/2)<0.71$, $\sin(t/2)>0.70$, and on the second
+$\cos(t/2)>0.49$, $\sin(t/2)<0.87$. For the last inequality,
+$L\ge\log 1980$ on the first support since the numerator exceeds
+$0.99$ and the denominator is at most $0.0005$. On the second
+support the denominator exceeds $1/4$, so $L\le\log4$.
+Now $1980>4^5$.
+
+Extend $b$ oddly and periodically. Write $b(t)=\sum_{n\ge1}b_n\sin nt$,
+$B(z)=\sum_{n\ge1}b_nz^n$, and $h(t)=\Rea B(e^{it})=-\Hil b(t)$.
+These series are smooth up to the boundary. We will use
+\begin{equation}\label{gain}
+ \int_0^T h(t)\,dt=\sum_{n\ge1} b_n\frac{\sin(nT)}{n}
+ =\frac1\pi\int_0^\pi L(t)b(t)\,dt>0 .
+\end{equation}
+The second equality follows from the $L^2$ cosine expansion of
+$-\log|2\sin(t/2)|$ by translation and subtraction.
+
+\newpage
+\section*{5. Verifying the area condition}
+Put $f_\eps(z)=K(z)\exp(\eps B(z))$ for $\eps>0$.
+It is normalized since $B(0)=0$. On the upper boundary semicircle
+its log modulus and a continuous choice of argument are
+\[
+ g_\eps(t)=k(t)+\eps h(t),\qquad \pi+\eps b(t).
+\]
+Take $\eps=[100(1+\|h\|_\infty+2\|h''\|_\infty)]^{-1}$.
+Since $h'(\pi)=0$ and $\cot(t/2)\ge(\pi-t)/2$,
+$|\eps h'|\le0.01\cot(t/2)$. Thus $g_\eps$ decreases strictly and
+$0.96A\le e^{2g_\eps}(-g_\eps')\le1.04A$ by $|2\eps h|\le0.02$.
+The lower semicircle follows by conjugation.
+
+For almost every $c=g_\eps(t)$ with $0<t<\pi$, we have
+\begin{equation}\label{count}
+ m_{f_\eps}(c)=1+\eps b(t)/\pi .
+\end{equation}
+To see this, integrate the Laplacian of $\log|f_\eps|$ over
+$\{|f_\eps|<e^c\}$ in the disk. This region stays away from $1$,
+where the modulus tends to infinity. The zero at the origin contributes
+$2\pi$ in total. As in \eqref{flux}, the outward flux across the interior
+level curves is $2\pi m_{f_\eps}(c)$. On the outer arcs the normal
+derivative equals the angular derivative of the argument, namely
+$\eps b'$. Its integral from $t$ to $2\pi-t$ is $-2\eps b(t)$,
+proving \eqref{count}. Below the minimum boundary log modulus there
+are no outer arcs and the mean is one. Critical values form a null set.
+
+As $c$ increases, $m_{f_\eps}(c)-1$ is first nonpositive and then
+nonnegative. Its integral over the full real line with weight $e^{2c}$
+equals
+\[
+ \frac{\eps}{\pi}\int_0^\pi
+ b(t)e^{2g_\eps(t)}(-g_\eps'(t))\,dt<0
+\]
+by \eqref{two}, since $1.04\cdot0.265<5\cdot0.96\cdot0.061$.
+Every partial integral from $-\infty$ is consequently nonpositive.
+This verifies \eqref{area} at every radius.
+
+Finally put $a=k(T)$ and $\Phi(x)=(x-a)_+$. Since $\{k>a\}=(0,T)$
+on the upper semicircle,
+\[
+ \int_0^\pi [\Phi(g_\eps(t))-\Phi(k(t))]\,dt
+ \ \ge\ \eps\int_0^T h(t)\,dt>0
+\]
+by \eqref{gain}. Both integrals are limits of the corresponding
+integrals at radii $r\uparrow1$. For $1/2<r<1$, boundedness of $B$
+and $|1-re^{it}|^2\ge 2r(1-\cos t)$ give an integrable majorant
+$C(1+|\log t|)$ on $(0,\pi)$. By symmetry and strictness the reversed
+inequality holds for all $r$ sufficiently close to one. \hfill$\square$
+
+{\footnotesize
+\begin{thebibliography}{9}\setlength{\itemsep}{1pt}
+\bibitem{B} A. Baernstein II, \href{https://doi.org/10.1007/BF02392144}{Integral means, univalent functions and circular symmetrization},
+\emph{Acta Math.} \textbf{133} (1974), 139--169.
+\bibitem{GR} P. R. Garabedian and H. L. Royden, \href{https://doi.org/10.2307/1969696}{The one-quarter theorem for mean univalent functions},
+\emph{Ann. of Math.} \textbf{59} (1954), 316--324.
+\bibitem{HL} W. K. Hayman and E. F. Lingham, \href{https://arxiv.org/abs/1809.07200}{Research Problems in Function Theory (New Edition)},
+arXiv:1809.07200v2 (2018), pp.~123--126.
+\bibitem{JO} J. A. Jenkins and K. Oikawa, \href{https://doi.org/10.1017/S1446788700010260}{A remark on $p$-valent functions},
+\emph{J. Austral. Math. Soc.} \textbf{12} (1971), 397--404.
+\bibitem{Sp} D. C. Spencer, \href{https://doi.org/10.2307/1969250}{On mean one-valent functions},
+\emph{Ann. of Math.} \textbf{42} (1941), 614--633.
+\end{thebibliography}}
+\end{document}
